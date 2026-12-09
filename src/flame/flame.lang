@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Flame TOS 7 Docker application.
+# File name MUST be: flame.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame 是 TerraMaster NAS 上的自托管起始页：在单个容器中提供由您的应用程序和书签组成的个人仪表盘，带搜索和天气。基于官方 Flame 容器镜像打包（MIT）；仪表盘数据、配置和生成的登录密码保存在 TOS 数据文件夹中。首次启动时会生成随机登录密码并保存为数据文件夹中的 .password 文件——打开该文件即可登录并编辑仪表盘，请妥善保管。查看仪表盘无需登录且连接为明文 HTTP，任何能访问该端口的人都能看到仪表盘链接。请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 71 MB。"
+
+[zh-hk]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame 是 TerraMaster NAS 上的自託管起始頁：在單個容器中提供由您的應用程式和書籤組成的個人儀表板，帶搜尋和天氣。基於官方 Flame 容器映像打包（MIT）；儀表板資料、設定和生成的登入密碼保存在 TOS 資料資料夾中。首次啟動時會生成隨機登入密碼並保存為資料資料夾中的 .password 檔案——開啟該檔案即可登入並編輯儀表板，請妥善保管。查看儀表板無需登入且連線為明文 HTTP，任何能存取該連接埠的人都能看到儀表板連結。請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 71 MB。"
+
+[en-us]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame is a self-hosted startpage for your TerraMaster NAS: a personal dashboard of your applications and bookmarks with search and weather, in a single container. Packaged from the official Flame container image (MIT); dashboard data, configuration and the generated login password are stored in the TOS data folder. On first start a random login password is generated and saved as .password in the data folder — open that file to sign in and edit the dashboard, and keep it private. Viewing the dashboard needs no login and the connection is plain HTTP, so anyone who can reach the port can see the dashboard links. Trusted LAN only, never expose it to the internet. The first download is about 71 MB."
+
+[ko-kr]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame은 TerraMaster NAS용 셀프 호스팅 시작 페이지로, 단일 컨테이너에서 검색과 날씨를 갖춘 애플리케이션·북마크 개인 대시보드를 제공합니다. 공식 Flame 컨테이너 이미지(MIT)로 패키징되었으며, 대시보드 데이터·설정·생성된 로그인 비밀번호는 TOS 데이터 폴더에 저장됩니다. 첫 시작 시 무작위 로그인 비밀번호가 생성되어 데이터 폴더의 .password 파일로 저장됩니다. 그 파일을 열어 로그인하고 대시보드를 편집하십시오. 파일은 비공개로 유지하십시오. 대시보드 보기는 로그인이 필요 없고 연결은 평문 HTTP이므로 포트에 접근할 수 있는 누구나 대시보드 링크를 볼 수 있습니다. 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드는 약 71 MB입니다."
+
+[ja-jp]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame は TerraMaster NAS 上で動作するセルフホスト型スタートページで、単一のコンテナでアプリケーションとブックマークの個人用ダッシュボード（検索・天気付き）を提供します。公式 Flame コンテナイメージ（MIT）でパッケージングされ、ダッシュボードのデータ・設定・生成されたログインパスワードは TOS データフォルダに保存されます。初回起動時にランダムなログインパスワードが生成され、データフォルダの .password ファイルに保存されます。そのファイルを開いてログインし、ダッシュボードを編集してください。ファイルは非公開に保ってください。ダッシュボードの閲覧にログインは不要で接続は平文 HTTP のため、ポートに到達できる人は誰でもダッシュボードのリンクを見ることができます。信頼できる LAN 内でのみ使用し、インターネットに公開しないでください。初回ダウンロードは約 71 MB です。"
+
+[de-de]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame ist eine selbst gehostete Startseite für Ihr TerraMaster NAS: ein persönliches Dashboard Ihrer Anwendungen und Lesezeichen mit Suche und Wetter, in einem einzigen Container. Gepackt aus dem offiziellen Flame-Container-Image (MIT); Dashboard-Daten, Konfiguration und das generierte Anmeldepasswort werden im TOS-Datenordner gespeichert. Beim ersten Start wird ein zufälliges Anmeldepasswort generiert und als .password im Datenordner gespeichert — öffnen Sie diese Datei, um sich anzumelden und das Dashboard zu bearbeiten, und halten Sie sie privat. Das Ansehen des Dashboards erfordert keine Anmeldung und die Verbindung ist unverschlüsseltes HTTP, sodass jeder, der den Port erreichen kann, die Dashboard-Links sehen kann. Nur im vertrauenswürdigen LAN verwenden, niemals dem Internet aussetzen. Der erste Download beträgt etwa 71 MB."
+
+[fr-fr]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame est une page de démarrage auto-hébergée pour votre NAS TerraMaster : un tableau de bord personnel de vos applications et favoris avec recherche et météo, dans un seul conteneur. Packagé à partir de l'image de conteneur officielle Flame (MIT) ; les données du tableau de bord, la configuration et le mot de passe de connexion généré sont stockés dans le dossier de données TOS. Au premier démarrage, un mot de passe de connexion aléatoire est généré et enregistré sous le nom .password dans le dossier de données — ouvrez ce fichier pour vous connecter et modifier le tableau de bord, et gardez-le privé. La consultation du tableau de bord ne nécessite aucune connexion et la liaison est en HTTP en clair, donc quiconque peut atteindre le port peut voir les liens du tableau de bord. Réseau local de confiance uniquement, ne l'exposez jamais à Internet. Le premier téléchargement est d'environ 71 Mo."
+
+[it-it]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame è una pagina iniziale self-hosted per il tuo NAS TerraMaster: una dashboard personale delle tue applicazioni e dei segnalibri con ricerca e meteo, in un singolo container. Pacchettizzato dall'immagine container ufficiale Flame (MIT); dati della dashboard, configurazione e password di accesso generata sono salvati nella cartella dati TOS. Al primo avvio viene generata una password di accesso casuale e salvata come .password nella cartella dati: apri quel file per accedere e modificare la dashboard e mantienilo privato. Visualizzare la dashboard non richiede accesso e la connessione è HTTP in chiaro, quindi chiunque possa raggiungere la porta può vedere i link della dashboard. Solo LAN fidata, non esporlo mai a Internet. Il primo download è di circa 71 MB."
+
+[es-es]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame es una página de inicio autoalojada para tu NAS TerraMaster: un panel personal de tus aplicaciones y marcadores con búsqueda y clima, en un solo contenedor. Empaquetado desde la imagen de contenedor oficial de Flame (MIT); los datos del panel, la configuración y la contraseña de acceso generada se guardan en la carpeta de datos de TOS. En el primer inicio se genera una contraseña de acceso aleatoria y se guarda como .password en la carpeta de datos: abre ese archivo para iniciar sesión y editar el panel, y mantenlo privado. Ver el panel no requiere inicio de sesión y la conexión es HTTP sin cifrar, por lo que cualquiera que pueda llegar al puerto puede ver los enlaces del panel. Solo en una LAN de confianza, nunca lo expongas a Internet. La primera descarga es de unos 71 MB."
+
+[hu-hu]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "A Flame egy saját üzemeltetésű kezdőlap a TerraMaster NAS-on: alkalmazásai és könyvjelzői személyes irányítópultja kereséssel és időjárással, egyetlen konténerben. A hivatalos Flame konténerképből csomagolva (MIT); az irányítópult adatai, a konfiguráció és a generált bejelentkezési jelszó a TOS adatmappában tárolódnak. Az első indításkor véletlenszerű bejelentkezési jelszó generálódik, és .password néven mentődik az adatmappába — nyissa meg ezt a fájlt a bejelentkezéshez és az irányítópult szerkesztéséhez, és tartsa titokban. Az irányítópult megtekintéséhez nem kell bejelentkezés, és a kapcsolat titkosítatlan HTTP, így bárki, aki eléri a portot, láthatja az irányítópult hivatkozásait. Csak megbízható LAN-on használja, soha ne tegye ki az internetnek. Az első letöltés körülbelül 71 MB."
+
+[pl-pl]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame to samodzielnie hostowana strona startowa dla NAS TerraMaster: osobisty pulpit aplikacji i zakładek z wyszukiwarką i pogodą, w jednym kontenerze. Spakowane z oficjalnego obrazu kontenera Flame (MIT); dane pulpitu, konfiguracja i wygenerowane hasło logowania są przechowywane w folderze danych TOS. Przy pierwszym uruchomieniu generowane jest losowe hasło logowania i zapisywane jako .password w folderze danych — otwórz ten plik, aby się zalogować i edytować pulpit, i zachowaj go w tajemnicy. Oglądanie pulpitu nie wymaga logowania, a połączenie to zwykły HTTP, więc każdy, kto może dotrzeć do portu, może zobaczyć linki pulpitu. Tylko zaufana sieć LAN, nigdy nie wystawiaj na internet. Pierwsze pobranie to około 71 MB."
+
+[tr-tr]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame, TerraMaster NAS'ınız için kendi kendine barındırılan bir başlangıç sayfasıdır: tek bir kapsayıcıda arama ve hava durumu içeren uygulamalarınızın ve yer imlerinizin kişisel panosu. Resmi Flame kapsayıcı görüntüsünden paketlenmiştir (MIT); pano verileri, yapılandırma ve oluşturulan giriş parolası TOS veri klasöründe saklanır. İlk başlatmada rastgele bir giriş parolası oluşturulur ve veri klasöründe .password olarak kaydedilir — oturum açmak ve panoyu düzenlemek için bu dosyayı açın ve gizli tutun. Panoyu görüntülemek giriş gerektirmez ve bağlantı düz HTTP'dir, bu nedenle porta erişebilen herkes pano bağlantılarını görebilir. Yalnızca güvenilir LAN'da kullanın, asla internete açmayın. İlk indirme yaklaşık 71 MB'dir."
+
+[ru-ru]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame — это стартовая страница с самостоятельным размещением для вашего TerraMaster NAS: персональная панель ваших приложений и закладок с поиском и погодой в одном контейнере. Упаковано из официального образа контейнера Flame (MIT); данные панели, конфигурация и сгенерированный пароль входа хранятся в папке данных TOS. При первом запуске генерируется случайный пароль входа и сохраняется как .password в папке данных — откройте этот файл, чтобы войти и редактировать панель, и храните его в тайне. Просмотр панели не требует входа, а соединение — обычный HTTP, поэтому любой, кто может достичь порта, может видеть ссылки панели. Только доверенная локальная сеть, никогда не открывайте доступ из интернета. Первая загрузка — около 71 МБ."
+
+[pt-pt]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "O Flame é uma página inicial auto-hospedada para o seu NAS TerraMaster: um painel pessoal das suas aplicações e marcadores com pesquisa e meteorologia, num único contentor. Empacotado a partir da imagem de contentor oficial do Flame (MIT); os dados do painel, a configuração e a palavra-passe de início de sessão gerada são guardados na pasta de dados do TOS. No primeiro arranque é gerada uma palavra-passe de início de sessão aleatória e guardada como .password na pasta de dados — abra esse ficheiro para iniciar sessão e editar o painel e mantenha-o privado. Ver o painel não requer início de sessão e a ligação é HTTP simples, pelo que qualquer pessoa que consiga alcançar a porta pode ver as ligações do painel. Apenas LAN de confiança, nunca o exponha à Internet. O primeiro download é de cerca de 71 MB."
+
+[cs-cz]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame je samostatně hostovaná úvodní stránka pro váš TerraMaster NAS: osobní řídicí panel vašich aplikací a záložek s vyhledáváním a počasím v jednom kontejneru. Zabaleno z oficiálního obrazu kontejneru Flame (MIT); data panelu, konfigurace a vygenerované přihlašovací heslo jsou uloženy ve složce dat TOS. Při prvním spuštění se vygeneruje náhodné přihlašovací heslo a uloží se jako .password ve složce dat — otevřete tento soubor pro přihlášení a úpravu panelu a uchovejte jej v tajnosti. Prohlížení panelu nevyžaduje přihlášení a připojení je prosté HTTP, takže kdokoli, kdo se dostane na port, může vidět odkazy panelu. Pouze důvěryhodná LAN, nikdy nevystavujte internetu. První stažení je asi 71 MB."
+
+[da-dk]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame er en selvhostet startside til din TerraMaster NAS: et personligt dashboard over dine applikationer og bogmærker med søgning og vejr, i en enkelt container. Pakket fra det officielle Flame-containerimage (MIT); dashboarddata, konfiguration og den genererede loginadgangskode gemmes i TOS-data-mappen. Ved første start genereres en tilfældig loginadgangskode og gemmes som .password i datamappen — åbn den fil for at logge ind og redigere dashboardet, og hold den privat. Det kræver ingen login at se dashboardet, og forbindelsen er almindelig HTTP, så alle, der kan nå porten, kan se dashboardets links. Kun pålideligt LAN, udsæt det aldrig for internettet. Den første download er omkring 71 MB."
+
+[nl-nl]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame is een zelfgehoste startpagina voor uw TerraMaster NAS: een persoonlijk dashboard van uw applicaties en bladwijzers met zoeken en weer, in één container. Verpakt vanuit de officiële Flame-containerimage (MIT); dashboardgegevens, configuratie en het gegenereerde inlogwachtwoord worden opgeslagen in de TOS-gegevensmap. Bij de eerste start wordt een willekeurig inlogwachtwoord gegenereerd en opgeslagen als .password in de gegevensmap — open dat bestand om in te loggen en het dashboard te bewerken, en houd het privé. Het dashboard bekijken vereist geen login en de verbinding is gewone HTTP, dus iedereen die de poort kan bereiken kan de dashboardlinks zien. Alleen vertrouwd LAN, stel het nooit bloot aan internet. De eerste download is ongeveer 71 MB."
+
+[nb-no]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame er en selvhostet startside for din TerraMaster NAS: et personlig dashbord over applikasjonene og bokmerkene dine med søk og vær, i én enkelt container. Pakket fra det offisielle Flame-containerbildet (MIT); dashborddata, konfigurasjon og det genererte påloggingspassordet lagres i TOS-datamappen. Ved første oppstart genereres et tilfeldig påloggingspassord og lagres som .password i datamappen — åpne den filen for å logge inn og redigere dashbordet, og hold den privat. Å se dashbordet krever ingen pålogging, og tilkoblingen er vanlig HTTP, så alle som kan nå porten kan se dashbordlenkene. Kun pålitelig LAN, eksponer det aldri for internett. Den første nedlastingen er omtrent 71 MB."
+
+[sv-se]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame är en självhostad startsida för din TerraMaster NAS: en personlig instrumentpanel över dina applikationer och bokmärken med sök och väder, i en enda container. Paketerad från den officiella Flame-containeravbilden (MIT); instrumentpaneldata, konfiguration och det genererade inloggningslösenordet lagras i TOS-datamappen. Vid första start genereras ett slumpmässigt inloggningslösenord och sparas som .password i datamappen — öppna den filen för att logga in och redigera instrumentpanelen, och håll den privat. Att visa instrumentpanelen kräver ingen inloggning och anslutningen är vanlig HTTP, så alla som kan nå porten kan se instrumentpanellänkarna. Endast betrott LAN, exponera det aldrig för internet. Den första nedladdningen är cirka 71 MB."
+
+[el-gr]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Το Flame είναι μια αυτοφιλοξενούμενη σελίδα εκκίνησης για το TerraMaster NAS σας: ένας προσωπικός πίνακας ελέγχου των εφαρμογών και των σελιδοδεικτών σας με αναζήτηση και καιρό, σε ένα μόνο κοντέινερ. Συσκευασμένο από την επίσημη εικόνα κοντέινερ Flame (MIT)· τα δεδομένα του πίνακα, η διαμόρφωση και ο παραγόμενος κωδικός σύνδεσης αποθηκεύονται στον φάκελο δεδομένων TOS. Κατά την πρώτη εκκίνηση δημιουργείται ένας τυχαίος κωδικός σύνδεσης και αποθηκεύεται ως .password στον φάκελο δεδομένων — ανοίξτε αυτό το αρχείο για να συνδεθείτε και να επεξεργαστείτε τον πίνακα και κρατήστε το ιδιωτικό. Η προβολή του πίνακα δεν απαιτεί σύνδεση και η σύνδεση είναι απλό HTTP, οπότε όποιος μπορεί να φτάσει στη θύρα μπορεί να δει τους συνδέσμους του πίνακα. Μόνο αξιόπιστο LAN, μην το εκθέτετε ποτέ στο διαδίκτυο. Η πρώτη λήψη είναι περίπου 71 MB."
+
+[ro-ro]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame este o pagină de pornire auto-găzduită pentru NAS-ul dvs. TerraMaster: un tablou de bord personal al aplicațiilor și marcajelor dvs. cu căutare și vreme, într-un singur container. Împachetat din imaginea oficială de container Flame (MIT); datele tabloului de bord, configurația și parola de conectare generată sunt stocate în folderul de date TOS. La prima pornire se generează o parolă de conectare aleatorie și se salvează ca .password în folderul de date — deschideți acel fișier pentru a vă conecta și a edita tabloul de bord și păstrați-l privat. Vizualizarea tabloului de bord nu necesită conectare, iar conexiunea este HTTP simplu, astfel încât oricine poate ajunge la port poate vedea linkurile tabloului de bord. Doar LAN de încredere, nu îl expuneți niciodată la internet. Prima descărcare este de aproximativ 71 MB."
+
+[th-th]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame คือหน้าเริ่มต้นแบบโฮสต์เองสำหรับ TerraMaster NAS ของคุณ: แดชบอร์ดส่วนตัวของแอปพลิเคชันและบุ๊กมาร์กของคุณพร้อมการค้นหาและสภาพอากาศ ในคอนเทนเนอร์เดียว บรรจุจากอิมเมจคอนเทนเนอร์ Flame อย่างเป็นทางการ (MIT) ข้อมูลแดชบอร์ด การกำหนดค่า และรหัสผ่านเข้าสู่ระบบที่สร้างขึ้นจะถูกเก็บไว้ในโฟลเดอร์ข้อมูล TOS เมื่อเริ่มต้นครั้งแรก รหัสผ่านเข้าสู่ระบบแบบสุ่มจะถูกสร้างและบันทึกเป็น .password ในโฟลเดอร์ข้อมูล — เปิดไฟล์นั้นเพื่อเข้าสู่ระบบและแก้ไขแดชบอร์ด และเก็บไว้เป็นความลับ การดูแดชบอร์ดไม่ต้องเข้าสู่ระบบและการเชื่อมต่อเป็น HTTP ธรรมดา ดังนั้นใครก็ตามที่เข้าถึงพอร์ตได้จะเห็นลิงก์แดชบอร์ด ใช้เฉพาะ LAN ที่เชื่อถือได้เท่านั้น อย่าเปิดเผยสู่อินเทอร์เน็ต การดาวน์โหลดครั้งแรกประมาณ 71 MB"
+
+[vi-vn]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame là trang bắt đầu tự lưu trữ cho NAS TerraMaster của bạn: bảng điều khiển cá nhân gồm các ứng dụng và dấu trang của bạn với tìm kiếm và thời tiết, trong một vùng chứa duy nhất. Đóng gói từ hình ảnh vùng chứa Flame chính thức (MIT); dữ liệu bảng điều khiển, cấu hình và mật khẩu đăng nhập được tạo được lưu trữ trong thư mục dữ liệu TOS. Khi khởi động lần đầu, mật khẩu đăng nhập ngẫu nhiên được tạo và lưu dưới dạng .password trong thư mục dữ liệu — mở tệp đó để đăng nhập và chỉnh sửa bảng điều khiển, và giữ nó riêng tư. Xem bảng điều khiển không cần đăng nhập và kết nối là HTTP thuần, vì vậy bất kỳ ai có thể truy cập cổng đều có thể thấy các liên kết của bảng điều khiển. Chỉ dùng trên LAN đáng tin cậy, không bao giờ đưa ra internet. Lần tải xuống đầu tiên khoảng 71 MB."
+
+[id-id]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame adalah halaman awal yang dihosting sendiri untuk NAS TerraMaster Anda: dasbor pribadi aplikasi dan bookmark Anda dengan pencarian dan cuaca, dalam satu kontainer. Dikemas dari image kontainer Flame resmi (MIT); data dasbor, konfigurasi, dan kata sandi login yang dihasilkan disimpan di folder data TOS. Pada awal pertama, kata sandi login acak dihasilkan dan disimpan sebagai .password di folder data — buka file itu untuk masuk dan mengedit dasbor, dan jaga kerahasiaannya. Melihat dasbor tidak memerlukan login dan koneksinya adalah HTTP biasa, jadi siapa pun yang dapat mencapai port dapat melihat tautan dasbor. Hanya LAN tepercaya, jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 71 MB."
+
+[ar-sa]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame هي صفحة بداية مستضافة ذاتيًا لجهاز TerraMaster NAS الخاص بك: لوحة معلومات شخصية لتطبيقاتك وإشاراتك المرجعية مع البحث والطقس، في حاوية واحدة. مُعبأة من صورة حاوية Flame الرسمية (MIT)؛ تُخزن بيانات لوحة المعلومات والتكوين وكلمة مرور تسجيل الدخول المُنشأة في مجلد بيانات TOS. عند البدء الأول يتم إنشاء كلمة مرور تسجيل دخول عشوائية وحفظها باسم .password في مجلد البيانات — افتح ذلك الملف لتسجيل الدخول وتحرير لوحة المعلومات، وحافظ على خصوصيته. لا تتطلب مشاهدة لوحة المعلومات تسجيل دخول والاتصال هو HTTP عادي، لذا يمكن لأي شخص يصل إلى المنفذ رؤية روابط لوحة المعلومات. شبكة محلية موثوقة فقط، ولا تعرضها أبدًا للإنترنت. التنزيل الأول حوالي 71 ميغابايت."
+
+[he-il]
+name = "Flame"
+auth = "__PUBLISHER__"
+descript = "Flame היא דף התחלה באירוח עצמי עבור ה-TerraMaster NAS שלך: לוח מחוונים אישי של היישומים והסימניות שלך עם חיפוש ומזג אוויר, במיכל אחד. ארוז מתמונת המיכל הרשמית של Flame (MIT); נתוני לוח המחוונים, התצורה וסיסמת הכניסה שנוצרה נשמרים בתיקיית הנתונים של TOS. בהפעלה הראשונה נוצרת סיסמת כניסה אקראית ונשמרת כ-.password בתיקיית הנתונים — פתח את הקובץ הזה כדי להיכנס ולערוך את לוח המחוונים, ושמור עליו פרטי. צפייה בלוח המחוונים אינה דורשת כניסה והחיבור הוא HTTP רגיל, כך שכל מי שיכול להגיע ליציאה יכול לראות את קישורי לוח המחוונים. רשת מקומית מהימנה בלבד, לעולם אל תחשוף לאינטרנט. ההורדה הראשונה היא כ-71 MB."
