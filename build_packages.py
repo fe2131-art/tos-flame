@@ -1,119 +1,69 @@
-"""Deterministically rebuild the Flame TOS 7 packages.
-
-Renders the 4 package files from src/flame/ for x86_64 and
-aarch64 into dist/flame/<platform>/flame-fe2131art.tar.gz
-plus a .sha256 sidecar. Fixed mtime/uid/gid, sorted names
-and gzip mtime 0 make the output reproducible: the sha256
-values match the submitted release assets.
-"""
-
-from __future__ import annotations
-
-import gzip
-import hashlib
-import io
-import json
-import tarfile
+#!/usr/bin/env python3
+"""Rebuild the flame TOS packages deterministically into dist/."""
+import gzip, hashlib, io, json, re, tarfile
 from pathlib import Path
-
 ROOT = Path(__file__).resolve().parent
-KEY = "flame"
-APP_ID = "flame-fe2131art"
-VERSION = "2.4.0"
-HOST_PORT = 18158
-HELP_URL = "https://github.com/pawelmalak/flame"
-OFFICIAL_URL = "https://github.com/pawelmalak/flame"
-PUBLISHER = "fe2131-art"
+KEY = 'flame'; APP_ID = 'flame-fe2131art'; VERSION = '2.4.0-1'
+HOST_PORT = 18158; PUBLISHER = 'fe2131-art'
+HELP_URL = 'https://github.com/pawelmalak/flame'; OFFICIAL_URL = 'https://github.com/pawelmalak/flame'
+CATEGORY = 'Utilities'
 PLATFORMS = ("x86_64", "aarch64")
-
-
-def config_ini(platform: str) -> str:
-    cfg = {
-        "id": APP_ID,
-        "icon": f"/images/icons/{APP_ID}.svg",
-        "publisher": PUBLISHER,
-        "path": "http://${ip}:%d" % HOST_PORT,
-        "exec": True,
-        "open_path": True,
-        "resize": True,
-        "maxmin": True,
-        "width": 0,
-        "height": 0,
-        "help": HELP_URL,
-        "version": VERSION,
-        "beta": False,
-        "low_version": "TOS7.0",
-        "category": ["Utilities"],
-        "depend": ["DockerEngine"],
-        "relation": ["docker", "DockerEngine"],
-        "platform": platform,
-        "official": OFFICIAL_URL,
-        "application_type": "docker",
-        "system_id": "",
-        "package": "",
-        "compose_project": APP_ID,
-        "user": APP_ID,
-        "allow_open_in_mobile": False,
-    }
+DISCLOSURE = ' Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data. Retention period: data is retained only until the user deletes it in the application or uninstalls with data deletion; nothing is retained by the packager. User rights: users can access, correct and delete all of their data at any time through the application and the NAS file manager. Deletion channel: delete the data in the application, remove the app data folder in the NAS file manager, or uninstall with data deletion. Third-party sharing: no data is shared with third parties except as stated in the third-party API disclosure below, and the data actually sent at runtime is limited to what that disclosure states. Security measures: keep the NAS and this application updated, protect the NAS account with a strong password, and use the application on a trusted network as described above. Privacy policy URL: https://github.com/fe2131-art/tos-flame#privacy-policy Licence: packaged unmodified from the official upstream Docker image under the MIT licence; the full licence text and attribution are in the public source repository https://github.com/fe2131-art/tos-flame (upstream-LICENSE.txt) and all trademarks belong to their owners. Third-party API disclosure: by default this package makes no third-party API calls and sends no data off the NAS. If you enter a WeatherAPI key in Settings, the server fetches current weather from api.weatherapi.com every 15 minutes, sending your location and key. Searching with a prefix sends your query to the chosen web search provider from your browser; app and bookmark links open the sites you add.'
+def config_ini(platform):
+    cfg = {"id": APP_ID, "icon": f"/images/icons/{APP_ID}.svg",
+        "publisher": PUBLISHER, "path": "http://${ip}:%d" % HOST_PORT,
+        "exec": True, "open_path": True, "resize": True, "maxmin": True,
+        "width": 0, "height": 0, "help": HELP_URL, "version": VERSION,
+        "beta": False, "low_version": "TOS7.0", "category": [CATEGORY],
+        "depend": ["DockerEngine"], "relation": ["docker", "DockerEngine"],
+        "platform": platform, "official": OFFICIAL_URL,
+        "application_type": "docker", "system_id": "", "package": "",
+        "compose_project": APP_ID, "user": APP_ID,
+        "allow_open_in_mobile": False}
     return json.dumps(cfg, indent=2, ensure_ascii=False) + "\n"
-
-
-def render_files(platform: str) -> dict:
+def inject(lang):
+    block = DISCLOSURE.replace('"', "'")
+    out = []
+    for line in lang.splitlines():
+        m = re.match(r'^(\s*descript\s*=\s*")(.*)("\s*)$', line)
+        if m and "Privacy policy:" not in m.group(2):
+            line = m.group(1) + m.group(2) + block + m.group(3)
+        else:
+            m2 = re.match(r"^(\s*descript\s*=\s*)(\S.*)$", line)
+            if m2 and "Privacy policy:" not in m2.group(2):
+                line = m2.group(1) + m2.group(2) + block
+        out.append(line)
+    return "\n".join(out) + ("\n" if lang.endswith("\n") else "")
+def render_files(platform):
     src = ROOT / "src" / KEY
-    lang_text = (src / f"{KEY}.lang").read_text(encoding="utf-8")
-    lang_text = lang_text.replace("__PUBLISHER__", PUBLISHER)
-    if PUBLISHER not in lang_text:
-        raise ValueError("lang file has no __PUBLISHER__ token")
-    compose_text = (src / "docker-compose.yml").read_text(
-        encoding="utf-8")
-    compose_text = compose_text.replace("__APP_ID__", APP_ID)
-    if APP_ID not in compose_text:
-        raise ValueError("compose file has no __APP_ID__ token")
-    icon_text = (src / f"{KEY}.svg").read_text(encoding="utf-8")
-    return {
-        "config.ini": config_ini(platform),
-        f"{APP_ID}.lang": lang_text,
-        f"{APP_ID}.svg": icon_text,
-        "docker-compose.yml": compose_text,
-    }
-
-
-def write_tar(tar_path: Path, files: dict) -> None:
+    lang = (src / f"{KEY}.lang").read_text(encoding="utf-8")
+    assert "__PUBLISHER__" in lang
+    lang = inject(lang).replace("__PUBLISHER__", PUBLISHER)
+    compose = (src / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "__APP_ID__" in compose
+    compose = compose.replace("__APP_ID__", APP_ID)
+    icon = (src / f"{KEY}.svg").read_bytes()
+    return {"config.ini": config_ini(platform), f"{APP_ID}.lang": lang,
+            f"{APP_ID}.svg": icon, "docker-compose.yml": compose}
+def write_tar(tar_path, files):
     with open(tar_path, "wb") as raw:
-        with gzip.GzipFile(filename="", mode="wb", fileobj=raw,
-                           mtime=0) as gz:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as gz:
             with tarfile.open(fileobj=gz, mode="w") as tar:
                 for name in sorted(files):
-                    data = files[name].encode("utf-8")
+                    data = files[name]
+                    if isinstance(data, str):
+                        data = data.encode("utf-8")
                     info = tarfile.TarInfo(name)
-                    info.size = len(data)
-                    info.mtime = 0
+                    info.size = len(data); info.mtime = 0
                     info.uid = info.gid = 0
-                    info.uname = info.gname = ""
-                    info.mode = 0o644
+                    info.uname = info.gname = ""; info.mode = 0o644
                     tar.addfile(info, io.BytesIO(data))
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def main() -> None:
+def main():
     for platform in PLATFORMS:
-        files = render_files(platform)
-        plat_dir = ROOT / "dist" / KEY / platform
-        plat_dir.mkdir(parents=True, exist_ok=True)
-        tar_path = plat_dir / f"{APP_ID}.tar.gz"
-        write_tar(tar_path, files)
-        digest = sha256_file(tar_path)
-        (plat_dir / f"{APP_ID}.tar.gz.sha256").write_text(
-            f"{digest}  {APP_ID}.tar.gz\n", encoding="utf-8")
-        print(f"{platform} {tar_path} sha256={digest}")
-
-
+        out = ROOT / "dist" / platform
+        out.mkdir(parents=True, exist_ok=True)
+        tar_path = out / f"{KEY}_{platform}.tar.gz"
+        write_tar(tar_path, render_files(platform))
+        print(tar_path, hashlib.sha256(tar_path.read_bytes()).hexdigest())
 if __name__ == "__main__":
     main()
